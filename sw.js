@@ -1,5 +1,5 @@
-var SHELL_CACHE = 'maximum-designs-shell-v1';
-var RUNTIME_CACHE = 'maximum-designs-runtime-v1';
+var SHELL_CACHE = 'maximum-designs-shell-v2';
+var RUNTIME_CACHE = 'maximum-designs-runtime-v2';
 var CORE_FILES = [
   './index.html',
   './services.html',
@@ -49,6 +49,10 @@ var CORE_FILES = [
   './assets/img/maximum-stationery.jpg',
   './assets/portfolio/deck-1.jpg',
   './assets/portfolio/deck-2.jpg',
+  './assets/portfolio/dm-solutions-1.jpg',
+  './assets/portfolio/dm-solutions-2.jpg',
+  './assets/portfolio/dm-solutions-3.jpg',
+  './assets/portfolio/dm-solutions-4.jpg',
   './assets/portfolio/duka-1.jpg',
   './assets/portfolio/duka-2.jpg',
   './assets/portfolio/duka-3.jpg',
@@ -70,6 +74,7 @@ var CORE_FILES = [
   './assets/portfolio/templates-1.jpg',
   './assets/portfolio/templates-2.jpg',
   './assets/portfolio/website-1.jpg',
+  './downloads/DM-Solutions-Brand-Guidelines.pdf',
   './downloads/Max_imum_Designs_Brand_Health_Check.pdf',
   './downloads/Max_imum_Designs_Portfolio_2026.pdf',
   './MaxImum_Promo_Batch_2/promo/png/MaxImum_N04_Tip_Three_Colours.png',

@@ -10,6 +10,38 @@ window.PORTFOLIO = {
  ],
  "projects": [
   {
+   "id": "dm-solutions",
+   "title": "DM Solutions brand identity",
+   "cat": "Branding",
+   "type": "Client work",
+   "date": "December 2026",
+   "status": "Completed",
+   "link": "downloads/DM-Solutions-Brand-Guidelines.pdf",
+   "linkText": "Download the brand guidelines",
+   "summary": "A complete identity for a technology solutions brand, from the logo and colour system to stationery and social applications.",
+   "challenge": "DM Solutions needed a clear, credible identity that could communicate intelligent technology and feel consistent across digital and print touchpoints.",
+   "approach": "A connected cube became the core symbol: its linked nodes communicate systems, engineering and connected solutions. Deep violet carries authority, bright violet adds energy, and cyan brings a modern technology signal to the logo, guidelines and applications.",
+   "deliverables": [
+    "Primary and reversed logo systems",
+    "Social avatar and LinkedIn banner",
+    "Business card, letterhead and social post template",
+    "9-page brand guidelines",
+    "Editable vector and layered source files"
+   ],
+   "tags": [
+    "Logo",
+    "Guidelines",
+    "Stationery",
+    "Social"
+   ],
+   "images": [
+    "dm-solutions-1",
+    "dm-solutions-2",
+    "dm-solutions-3",
+    "dm-solutions-4"
+   ]
+  },
+  {
    "id": "max-identity",
    "title": "Max_imum Designs brand identity",
    "cat": "Branding",
