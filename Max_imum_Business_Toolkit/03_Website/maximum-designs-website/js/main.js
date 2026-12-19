@@ -31,8 +31,84 @@
     var f = new FormData(form);
     return 'Hello Max_imum Designs! I would like a quote.\n\nName: ' + f.get('name') + '\nBusiness: ' + f.get('biz') + '\nService: ' + f.get('service') + '\nDeadline: ' + (f.get('deadline') || 'flexible') + '\nHeard about us from: ' + (f.get('source') || '-') + '\nDetails: ' + (f.get('details') || '-');
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg()), '_blank', 'noopener'); });
-  $('#emailbtn').addEventListener('click', function () { if (!form.reportValidity()) return; location.href = 'mailto:maxthompson786@gmail.com?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(msg()); });
+  var status = $('#quote-status');
+  var config = window.SUPABASE_CONFIG || {};
+  function setStatus(text, link) {
+    status.textContent = text;
+    if (link) {
+      var a = document.createElement('a');
+      a.href = link.href;
+      a.textContent = link.label;
+      a.rel = 'noopener';
+      a.target = '_blank';
+      status.appendChild(document.createTextNode(' '));
+      status.appendChild(a);
+    }
+  }
+  function externalLinks() {
+    var text = msg();
+    return {
+      whatsapp: 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text),
+      email: 'mailto:maxthompson786@gmail.com?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(text)
+    };
+  }
+  function saveQuote() {
+    var data = new FormData(form);
+    var url = String(config.url || '').replace(/\/+$/, '');
+    if (!url || !config.anonKey) return Promise.resolve(false);
+    return fetch(url + '/rest/v1/quote_requests', {
+      method: 'POST',
+      headers: {
+        apikey: config.anonKey,
+        Authorization: 'Bearer ' + config.anonKey,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({
+        name: String(data.get('name') || '').trim(),
+        business_name: String(data.get('biz') || '').trim(),
+        service: String(data.get('service') || ''),
+        deadline: String(data.get('deadline') || '').trim(),
+        source: String(data.get('source') || ''),
+        details: String(data.get('details') || '').trim()
+      })
+    }).then(function (response) {
+      if (!response.ok) {
+        return response.text().then(function (message) {
+          throw new Error('Supabase rejected the request (' + response.status + '): ' + message.slice(0, 300));
+        });
+      }
+      return true;
+    });
+  }
+  function sendQuote(channel) {
+    if (!form.reportValidity()) return;
+    var links = externalLinks();
+    if (!config.url || !config.anonKey) {
+      if (channel === 'email') location.href = links.email;
+      else window.open(links.whatsapp, '_blank', 'noopener');
+      return;
+    }
+    var buttons = form.querySelectorAll('button');
+    buttons.forEach(function (button) { button.disabled = true; });
+    setStatus('Sending your quote request securely...');
+    saveQuote().then(function () {
+      setStatus('Your request has been saved. Continue by ' + (channel === 'email' ? 'email' : 'WhatsApp') + ':', {
+        href: links[channel],
+        label: channel === 'email' ? 'Open email' : 'Open WhatsApp'
+      });
+    }).catch(function (error) {
+      console.error(error);
+      setStatus('We could not save your request. You can still send it directly:', {
+        href: links[channel],
+        label: channel === 'email' ? 'Open email' : 'Open WhatsApp'
+      });
+    }).then(function () {
+      buttons.forEach(function (button) { button.disabled = false; });
+    });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); sendQuote('whatsapp'); });
+  $('#emailbtn').addEventListener('click', function () { sendQuote('email'); });
   // mobile menu
   var m = $('.menu'), ul = $('.nav ul'); m.addEventListener('click', function () { var o = ul.classList.toggle('open'); m.setAttribute('aria-expanded', o); });
   ul.addEventListener('click', function () { ul.classList.remove('open'); });
