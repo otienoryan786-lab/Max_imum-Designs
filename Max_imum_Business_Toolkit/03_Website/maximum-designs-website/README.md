@@ -16,8 +16,10 @@ A fast, free, static site (HTML, CSS, JavaScript). No build step.
 - **Contact:** search for `254112816303` and `maxthompson786@gmail.com`. The Instagram handle `@shai_bwoi254` came from your old rate card: change it to your brand handle when you create one.
 - **Legal pages:** `privacy.html` and `terms.html` come from the legal pack. Fill the [brackets] in them (date, registration status) before launch.
 
-## Quote form
-The form opens WhatsApp or email with the message filled in. It does not store anything. For a stored form later, use a form service and update the Privacy Policy.
+## Quote form and Supabase
+The quote form stores submissions in Supabase when `js/supabase-config.js` has a project URL and publishable (anon) key. If the config is empty, the existing WhatsApp and email behavior remains. Never put a `service_role` key in browser code.
+
+The shared schema and scheduled project heartbeat are managed by the isolated [`Max_imum-Designs-Backend` repository](https://github.com/otienoryan786-lab/Max_imum-Designs-Backend). Run its Supabase migration once, then use the same project URL and publishable key in both websites' `js/supabase-config.js` files. The live site's integration is on a separate branch until reviewed and merged, so it does not change the current Pages site.
 
 ## Custom domain (later)
 Buy a .co.ke or .ke domain from a KENIC-accredited registrar, add it in Settings > Pages > Custom domain, and add the DNS records GitHub shows.
